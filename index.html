@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EduPro - Duolingo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="auth-container" class="auth-page">
+        <div class="auth-content">
+            <h1 id="auth-title">Kirish</h1>
+            <p id="auth-subtitle">Sarguzashtni boshlang!</p>
+            <div class="auth-form">
+                <input type="email" id="email" placeholder="Email">
+                <input type="password" id="password" placeholder="Parol">
+                <button id="auth-btn" class="duo-btn-blue">DAVOM ETISH</button>
+            </div>
+            <p id="toggle-auth" class="toggle-link">Ro'yxatdan o'tish</p>
+        </div>
+    </div>
+
+    <main id="main-app" style="display: none;">
+        <header class="stats-bar">
+            <div class="stat"><i class="fas fa-fire streak-icon"></i> <span id="streak">0</span></div>
+            <div class="stat"><i class="fas fa-gem xp-icon"></i> <span id="xp-val">0</span></div>
+            <div class="stat"><i class="fas fa-heart heart-icon"></i> <span id="hearts">5</span></div>
+        </header>
+
+        <div id="content-area">
+            <section id="page-learn" class="page">
+                <div class="unit-banner"><h3>UNIT 1</h3><p>ASOSLAR</p></div>
+                <div class="path-container">
+                    <div class="node active" onclick="startLesson(1)">
+                        <div class="node-inner"><i class="fas fa-star"></i></div>
+                        <span class="node-label">Asoslar</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-leaderboard" class="page" style="display: none;">
+                <h2 class="page-title">🏆 TOP O'YINCHILAR</h2>
+                <div class="leaderboard-container">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>O'rin</th>
+                                <th>O'yinchi</th>
+                                <th>Ball (XP)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-data">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="page-profile" class="page" style="display: none;">
+                <div class="profile-info">
+                    <div class="avatar-large"><i class="fas fa-user-circle"></i></div>
+                    <h2 id="user-email-display">User</h2>
+                    <button id="logout-btn" class="duo-btn-red">CHIQISH</button>
+                </div>
+            </section>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showPage('learn')"><i class="fas fa-home"></i></div>
+            <div class="nav-item" onclick="showPage('leaderboard')"><i class="fas fa-trophy"></i></div>
+            <div class="nav-item" onclick="showPage('profile')"><i class="fas fa-user"></i></div>
+        </nav>
+    </main>
+
+    <div id="game-modal" class="modal" style="display: none;">
+        <div class="modal-header">
+            <div class="progress-container"><div id="progress-fill" class="progress-bar"></div></div>
+            <button onclick="location.reload()" class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body"><div id="question-area"></div></div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
